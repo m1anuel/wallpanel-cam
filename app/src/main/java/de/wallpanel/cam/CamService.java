@@ -207,9 +207,12 @@ public final class CamService extends Service {
 
     private boolean startPipeline() {
         stopPipeline();
-        int fps = Prefs.load(this).fps;
+        Prefs.Config cfg = Prefs.load(this);
+        int fps = cfg.fps;
+        int width = cfg.width;
+        int height = cfg.height;
         rtsp = new RtspServer(fps);
-        encoder = new AvcEncoder(fps);
+        encoder = new AvcEncoder(fps, width, height);
         try {
             Surface encoderSurface = encoder.start(new AvcEncoder.Listener() {
                 @Override
@@ -236,7 +239,7 @@ public final class CamService extends Service {
             Surface cameraSurface = encoderSurface;
             if (FrameOrientation.needsGl()) {
                 gl = new GlFrame();
-                cameraSurface = gl.start(encoderSurface, fps);
+                cameraSurface = gl.start(encoderSurface, fps, width, height);
                 if (cameraSurface == null) {
                     Log.w(TAG, "gl: " + gl.error());
                     stopPipeline();
@@ -255,7 +258,7 @@ public final class CamService extends Service {
             }
             rtsp.start();
             pipelineUp = true;
-            Log.i(TAG, "pipeline on " + fps + " fps");
+            Log.i(TAG, "pipeline on " + fps + " fps " + width + "x" + height);
             return true;
         } catch (Exception e) {
             Log.w(TAG, "pipeline: " + scrub(e.getMessage()));

@@ -117,6 +117,55 @@
                 android:text="@string/fps_20" />
         </RadioGroup>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="@string/hint_resolution"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/resolution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/res_1056"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/res_1056" />
+
+            <RadioButton
+                android:id="@+id/res_792"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/res_792" />
+
+            <RadioButton
+                android:id="@+id/res_704"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/res_704" />
+
+            <RadioButton
+                android:id="@+id/res_528"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/res_528" />
+
+            <RadioButton
+                android:id="@+id/res_352"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/res_352" />
+        </RadioGroup>
+
         <Button
             android:id="@+id/save"
             android:layout_width="match_parent"

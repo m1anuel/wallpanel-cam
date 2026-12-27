@@ -1,18 +1,31 @@
-# Wall Panel Camera Streamer
+# Wallpanel Kamera
 
-A small mobile app that streams a wall panel's front camera as an RTSP feed and can be switched
-on and off through an MQTT switch, for example from a home automation system.
+Dieses Repository ist der frühere Einzelstand der Kamera-App (bis 2.0). Die
+aktuelle Fassung 2.2 liegt im gemeinsamen Projekt
+[`m1anuel/wallpanel_led`](https://github.com/m1anuel/wallpanel_led) unter
+`cam/` – zusammen mit der LED-App.
 
-## Behavior
+Version 2.2. Kleine Android-App für das rk3566-Wallpanel. Sie sendet die
+Frontkamera als RTSP-Stream und lässt sich über einen MQTT-Schalter in Home
+Assistant ein- und ausschalten.
 
-- No launcher icon; settings open from the ongoing notification.
-- Configure the MQTT broker connection and choose the frame rate: 5, 10, 15, or 20 frames per
-  second (default: 20).
-- Credentials are stored only on the device.
-- Saving settings reconnects the camera; if a stream is active, it restarts with the new frame
-  rate.
+Die Auflösung ist wählbar (1056 × 1296, 792 × 972, 704 × 864, 528 × 648 als
+Standard oder 352 × 432), die Bildrate 5, 10, 15 oder 20 Bilder pro Sekunde
+(Standard 20). Der Encoder läuft mit 2 Mbit/s.
 
-## Build
+Das Launcher-Icon ist ein transparenter Einstieg: Er startet den Kameradienst
+und übergibt nach zwei Sekunden an Home Assistant. Die MQTT-Daten, Bildrate und
+Auflösung öffnest du über die Benachrichtigung „Wallpanel Kamera“. Das Passwort
+wird nur auf dem Gerät gespeichert.
 
-A build wrapper is included. Use a compatible Java toolchain and platform SDK, then run the
-build script to produce a debug package.
+Bauen:
+
+```bash
+./build.sh
+```
+
+Testen:
+
+```bash
+./gradlew testDebugUnitTest
+```

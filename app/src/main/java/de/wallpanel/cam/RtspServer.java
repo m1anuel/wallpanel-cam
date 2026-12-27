@@ -547,7 +547,7 @@ final class RtspServer {
             byte[] all = acc.toByteArray();
             int n = all.length;
             if (all[n - 4] == '\r' && all[n - 3] == '\n' && all[n - 2] == '\r' && all[n - 1] == '\n') {
-                return acc.toString(StandardCharsets.UTF_8);
+                return new String(all, StandardCharsets.UTF_8);
             }
         }
         throw new IOException("headers");

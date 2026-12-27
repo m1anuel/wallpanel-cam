@@ -12,6 +12,12 @@
     <string name="fps_10">10</string>
     <string name="fps_15">15</string>
     <string name="fps_20">20</string>
+    <string name="hint_resolution">Auflösung (Seitenverhältnis bleibt 22:27)</string>
+    <string name="res_1056">1056 × 1296 (groß)</string>
+    <string name="res_792">792 × 972</string>
+    <string name="res_704">704 × 864</string>
+    <string name="res_528">528 × 648 (Standard)</string>
+    <string name="res_352">352 × 432 (klein)</string>
     <string name="save">Speichern und verbinden</string>
-    <string name="help">Speichern verbindet neu. Läuft die Kamera, startet der Stream mit der neuen Bildrate. Der Schalter in Home Assistant bleibt. Zurück blendet diese Seite aus.</string>
+    <string name="help">Speichern verbindet neu. Läuft die Kamera, startet der Stream mit der neuen Bildrate und Auflösung. Der Schalter in Home Assistant bleibt. Zurück blendet diese Seite aus.</string>
 </resources>

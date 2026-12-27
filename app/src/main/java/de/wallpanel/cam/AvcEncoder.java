@@ -12,18 +12,19 @@ import java.nio.ByteBuffer;
 
 final class AvcEncoder {
     static final String TAG = "WallpanelCam";
-    // Portrait A4 looked square, so the picture was too wide by √2. 1056x1296 is that correction.
-    static final int WIDTH = 1056;
-    static final int HEIGHT = 1296;
     static final int CAMERA_WIDTH = 1600;
     static final int CAMERA_HEIGHT = 1200;
-    static final int BITRATE = 4_000_000;
+    static final int BITRATE = 2_000_000;
     static final int I_FRAME_SEC = 2;
 
     private final int frameRate;
+    private final int width;
+    private final int height;
 
-    AvcEncoder(int frameRate) {
+    AvcEncoder(int frameRate, int width, int height) {
         this.frameRate = Prefs.fps(frameRate);
+        this.width = width;
+        this.height = height;
     }
 
     interface Listener {
@@ -110,7 +111,7 @@ final class AvcEncoder {
     }
 
     private void configure(MediaCodec codec, boolean baseline) {
-        MediaFormat format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, WIDTH, HEIGHT);
+        MediaFormat format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height);
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
         format.setInteger(MediaFormat.KEY_BIT_RATE, BITRATE);
         format.setInteger(MediaFormat.KEY_FRAME_RATE, frameRate);

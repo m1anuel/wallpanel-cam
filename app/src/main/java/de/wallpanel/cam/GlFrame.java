@@ -73,13 +73,17 @@ final class GlFrame {
     private volatile String error;
     private volatile boolean released;
     private int frameRate = Prefs.DEFAULT_FPS;
+    private int width = Prefs.DEFAULT_WIDTH;
+    private int height = Prefs.DEFAULT_HEIGHT;
     private FramePace pace;
 
     String error() {
         return error == null ? "" : error;
     }
 
-    Surface start(Surface encoderSurface, int fps) {
+    Surface start(Surface encoderSurface, int fps, int width, int height) {
+        this.width = width;
+        this.height = height;
         frameRate = Prefs.fps(fps);
         pace = new FramePace(frameRate);
         thread = new HandlerThread("wallpanel-gl");
@@ -207,7 +211,7 @@ final class GlFrame {
                 0f, 1f,
                 1f, 1f
         });
-        GLES20.glViewport(0, 0, AvcEncoder.WIDTH, AvcEncoder.HEIGHT);
+        GLES20.glViewport(0, 0, width, height);
         Log.i(TAG, "gl rot=" + FrameOrientation.DEGREES + " mirror=" + FrameOrientation.MIRROR
                 + " fps=" + frameRate);
     }
@@ -222,7 +226,7 @@ final class GlFrame {
                 return;
             }
             surfaceTexture.getTransformMatrix(texMatrix);
-            GLES20.glViewport(0, 0, AvcEncoder.WIDTH, AvcEncoder.HEIGHT);
+            GLES20.glViewport(0, 0, width, height);
             GLES20.glClearColor(0f, 0f, 0f, 1f);
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
             GLES20.glUseProgram(program);
@@ -271,9 +275,9 @@ final class GlFrame {
         }
     }
 
-    private static float[] quad(int degrees) {
-        float viewW = AvcEncoder.WIDTH;
-        float viewH = AvcEncoder.HEIGHT;
+    private float[] quad(int degrees) {
+        float viewW = width;
+        float viewH = height;
         float imageW = viewW;
         float imageH = viewH;
         if (degrees == 90 || degrees == 270) {

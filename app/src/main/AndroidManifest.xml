@@ -11,6 +11,10 @@
 
     <uses-feature android:name="android.hardware.camera" android:required="true" />
 
+    <queries>
+        <package android:name="io.homeassistant.companion.android" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_stat"
@@ -18,6 +22,18 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".BootActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/BootTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".SettingsActivity"
